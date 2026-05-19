@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пицца у дома</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Местная пицерия</p>
+        <h1 id="page-title">Выбери пиццу</h1>
+        <p class="intro-text">
+          Четыре любимых вкуса, быстрая заявка и сохранение заказа прямо в браузере.
+        </p>
+      </section>
+
+      <section class="pizza-grid" aria-label="Список пицц">
+        <article class="pizza-card">
+          <div class="pizza-art pizza-art-margherita" aria-hidden="true"></div>
+          <div class="pizza-content">
+            <h2>Маргарита</h2>
+            <p>Томатный соус, моцарелла, базилик.</p>
+            <div class="pizza-footer">
+              <span class="price">240 грн</span>
+              <button class="order-button" type="button" data-pizza="Маргарита" data-price-value="240">
+                Заказать
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pizza-card">
+          <div class="pizza-art pizza-art-pepperoni" aria-hidden="true"></div>
+          <div class="pizza-content">
+            <h2>Пепперони</h2>
+            <p>Пикантная салями, моцарелла, томатный соус.</p>
+            <div class="pizza-footer">
+              <span class="price">290 грн</span>
+              <button class="order-button" type="button" data-pizza="Пепперони" data-price-value="290">
+                Заказать
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pizza-card">
+          <div class="pizza-art pizza-art-cheese" aria-hidden="true"></div>
+          <div class="pizza-content">
+            <h2>Четыре сыра</h2>
+            <p>Моцарелла, дорблю, пармезан, чеддер.</p>
+            <div class="pizza-footer">
+              <span class="price">320 грн</span>
+              <button class="order-button" type="button" data-pizza="Четыре сыра" data-price-value="320">
+                Заказать
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pizza-card">
+          <div class="pizza-art pizza-art-hawaiian" aria-hidden="true"></div>
+          <div class="pizza-content">
+            <h2>Гавайская</h2>
+            <p>Курица, ананас, моцарелла, томатный соус.</p>
+            <div class="pizza-footer">
+              <span class="price">300 грн</span>
+              <button class="order-button" type="button" data-pizza="Гавайская" data-price-value="300">
+                Заказать
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="admin.html">Для персонала</a>
+    </footer>
+
+    <div class="modal" id="order-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="close-button" type="button" aria-label="Закрыть окно" data-close-modal>
+          &times;
+        </button>
+
+        <p class="eyebrow">Оформление заказа</p>
+        <h2 id="modal-title">Куда доставить?</h2>
+
+        <form class="order-form" id="order-form" novalidate>
+          <label>
+            Пицца
+            <input id="pizza-input" name="pizza" type="text" readonly />
+          </label>
+
+          <label>
+            Имя
+            <input id="name-input" name="name" type="text" placeholder="Например, Алексей" aria-describedby="name-error" />
+            <span class="field-error" id="name-error"></span>
+          </label>
+
+          <label>
+            Адрес
+            <input id="address-input" name="address" type="text" placeholder="Улица, дом, квартира" aria-describedby="address-error" />
+            <span class="field-error" id="address-error"></span>
+          </label>
+
+          <label>
+            Телефон
+            <input id="phone-input" name="phone" type="tel" inputmode="tel" maxlength="13" value="+38" aria-describedby="phone-error" />
+            <span class="field-error" id="phone-error"></span>
+          </label>
+
+          <button class="submit-button" type="submit">Отправить заказ</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
